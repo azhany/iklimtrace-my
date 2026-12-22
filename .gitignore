@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+local-data/
+.env
+node_modules/
+dist/
+coverage/
+node_modules/
+**/dist/
+__pycache__/
+*.pyc
+local-data/
+test-results/
+playwright-report/
+artifacts/

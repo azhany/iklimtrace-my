@@ -1,0 +1,9 @@
+{
+  "reviewed_on": "2026-12-18",
+  "sources": [
+    {"id":"dosm_ghg","mode":"published","catalogue":"https://open.dosm.gov.my/data-catalogue/ghg_emissions","csv":"https://storage.data.gov.my/environment/ghg_emissions.csv","parquet":"https://storage.data.gov.my/environment/ghg_emissions.parquet","authority":"NRES / DOSM","license":"CC BY 4.0","schema":["date","source","emissions"],"unit":"Gg CO2e","frequency":"annual","coverage_start":1990,"coverage_end":2023,"estimated_years":[2022,2023],"unavailable_sources":{"2022":["net","lulucf"],"2023":["net","lulucf"]},"max_bytes":10485760,"metadata_reverify_before_future_coverage":true},
+    {"id":"st_gef","mode":"reference","catalogue":"https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-","authority":"Energy Commission / Sarawak Energy source data","unit":"kg CO2e/kWh","version":"st-2022-2024-provisional","provisional":true,"fixture":"fixtures/grid_factors.csv"},
+    {"id":"energy_commodity","mode":"optional","catalogue":"https://data.gov.my/data-catalogue/energy_consumption_commodity","csv":"https://storage.data.gov.my/energy/energy_consumption_commodity.csv","unit":"ktoe"},
+    {"id":"electricity_consumption","mode":"optional","catalogue":"https://open.dosm.gov.my/data-catalogue/electricity_consumption","csv":"https://storage.data.gov.my/energy/electricity_consumption.csv","unit":"million kWh"}
+  ]
+}

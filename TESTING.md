@@ -1,0 +1,5 @@
+# Testing
+
+Run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` and `python3 -m unittest discover -s tests -v`. The browser and publication integration tests use a separate disposable Compose project, as described in README. Run `npm run e2e` before `python3 scripts/integration-sprint2.py` on a fresh test database; then run `python3 scripts/integration-sprint3.py` and the authenticated Sprint 01 integration script. Sprint 03 checks factor values and version pinning, exact arithmetic and rounding, permissions, and inventory isolation. The tests exercise synthetic data only and do not require the live source. See VALIDATION.md for observed results and gaps.
+
+Sprint 04 adds `python3 scripts/security-check.py`, `scripts/backup-restore-test.sh` and optional `scripts/airflow-smoke.sh` against the isolated stack, plus opt-in `python3 scripts/live-source-smoke.py`. The GitHub Actions workflow captures these gates. The focused security checks and dependency audit are not a penetration test; a hosted workflow run is still required after adding this project to a repository.

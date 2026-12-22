@@ -1,0 +1,51 @@
+name: Local demonstrator checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.19.0'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test && npm run build
+      - run: python3 -m unittest discover -s tests -v
+      - name: Check production dependency advisories
+        run: npm audit --omit=dev --audit-level=high
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Build and start isolated test stack
+        run: |
+          docker compose -p iklim-sprint02-test -f compose.test.yaml up --build -d --wait
+      - name: Browser and integration checks
+        run: |
+          npm run e2e
+          python3 scripts/integration-sprint2.py
+          python3 scripts/integration-sprint3.py
+          IKLIM_TEST_API=http://127.0.0.1:13000 python3 scripts/integration.py
+          python3 scripts/security-check.py
+          scripts/backup-restore-test.sh
+      - name: Exercise optional Airflow DAG
+        run: |
+          docker compose -p iklim-sprint02-test -f compose.test.yaml --profile airflow up -d airflow
+          scripts/airflow-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-rehearsal
+          path: artifacts/sprint04-demo.png
+          if-no-files-found: ignore
+      - name: Remove isolated stack
+        if: always()
+        run: docker compose -p iklim-sprint02-test -f compose.test.yaml --profile airflow down -v

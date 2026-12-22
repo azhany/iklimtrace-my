@@ -1,0 +1,12 @@
+node_modules
+**/dist
+.git
+local-data
+*.zip
+__pycache__
+test-results
+playwright-report
+artifacts
+.env
+.env.*
+**/node_modules

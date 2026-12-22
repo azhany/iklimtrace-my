@@ -1,0 +1,10 @@
+import { test } from 'node:test';
+import { strict as assert } from 'node:assert';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { acquire, validate } from '../src/ingest';
+process.env.PROJECT_ROOT=resolve(process.cwd(), '..');
+const raw=readFileSync(resolve(process.env.PROJECT_ROOT,'fixtures/inventory_synthetic.csv'));
+test('synthetic fixture validates with signed removals and missing values',async()=>{const r=await validate(raw,'synthetic'); assert.equal(r.state,'READY_FOR_REVIEW'); assert.equal(r.valid_rows,17); assert(r.observations.some(o=>o.source==='lulucf' && o.value_gg==='-40'));});
+test('duplicate, malformed, invalid sign and reconciliation block review',async()=>{for(const input of [Buffer.concat([raw,Buffer.from('2021-01-01,energy,100\n')]),Buffer.from(raw.toString().replace('energy,100','energy,-100')),Buffer.from(raw.toString().replace('total,150','total,151')),Buffer.from(raw.toString().replace('date,source,emissions','date,source,bad'))]) assert.equal((await validate(input,'synthetic')).state,'BLOCKED');});
+test('official fetch failure does not substitute fixture',async()=>{const original=globalThis.fetch; globalThis.fetch=async()=>{throw new Error('network unavailable')}; try {await assert.rejects(acquire('published'),/network unavailable/);} finally {globalThis.fetch=original;}});

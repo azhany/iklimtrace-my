@@ -1,0 +1,6 @@
+{
+  "note": "Illustrative contract; not implemented or captured API responses.",
+  "inventory": {"mode":"synthetic","snapshotId":"demo-snapshot","unit":"Gg CO2e","observations":[{"date":"2021-01-01","source":"total","value":"150","status":"synthetic"}]},
+  "estimateRequest": {"year":2024,"region":"peninsular","kwh":"1000","factorVersion":"st-2022-2024-provisional"},
+  "estimateResponse": {"boundary":"illustrative_grid_electricity","year":2024,"region":"peninsular","kwh":"1000","factor":"0.740","factorUnit":"kg CO2e/kWh","factorVersion":"st-2022-2024-provisional","provisional":true,"kgCO2e":"740.000","tCO2e":"0.740","formulaId":"electricity-gef-v1","source":"https://myenergystats.st.gov.my/documents/d/guest/grid-emission-factor-gef-in-malaysia-2022-2024-provisional-"}
+}

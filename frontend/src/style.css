@@ -1,0 +1,410 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #193b32;
+  background: #f3f6f2;
+  font-size: 15px;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: #123d32;
+  color: #fff;
+}
+.shell {
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 24px;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+h1 {
+  font-size: 1.8rem;
+  margin: 5px 0;
+}
+h1 span {
+  color: #81c5a0;
+}
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  font-weight: 750;
+  color: #628d78;
+  margin: 0 0 6px;
+}
+header .eyebrow {
+  color: #add4bc;
+}
+h2 {
+  font-size: 1.7rem;
+  margin: 0 0 8px;
+}
+h3 {
+  margin-top: 0;
+}
+.account {
+  font-size: 0.85rem;
+}
+button,
+.button {
+  font: inherit;
+  border: 0;
+  background: #176b50;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 650;
+  text-decoration: none;
+  display: inline-block;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.secondary {
+  background: #e7f0e9;
+  color: #20553f;
+}
+.account .secondary {
+  margin-left: 12px;
+}
+nav {
+  display: flex;
+  border-bottom: 1px solid #d8e3da;
+  gap: 10px;
+  padding-top: 17px;
+}
+nav button {
+  background: none;
+  color: #59766a;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+}
+nav button.active {
+  color: #176b50;
+  border-bottom-color: #176b50;
+}
+.modebar {
+  display: flex;
+  align-items: end;
+  gap: 20px;
+  margin: 22px 0;
+  background: #e8f1e6;
+  padding: 13px 18px;
+  border-radius: 8px;
+}
+.modebar p {
+  margin: 0 0 8px;
+}
+.modebar label {
+  min-width: 220px;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin: 30px 0 18px;
+}
+.heading p {
+  margin: 5px 0;
+  color: #5e776b;
+}
+.heading .eyebrow {
+  color: #628d78;
+}
+.card {
+  background: #fff;
+  border: 1px solid #dce6dd;
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 6px 20px #173d2210;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+label {
+  display: block;
+  font-weight: 650;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 10px;
+  border: 1px solid #b7c9bd;
+  border-radius: 6px;
+  background: white;
+  color: #193b32;
+  font: inherit;
+}
+dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+dt {
+  color: #5b7669;
+}
+dd {
+  margin: 0;
+}
+.hash,
+code {
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+}
+.muted,
+footer {
+  color: #637a6d;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.findings {
+  padding: 0;
+  list-style: none;
+  max-height: 400px;
+  overflow: auto;
+}
+.findings li {
+  padding: 12px 0;
+  border-bottom: 1px solid #e6eee8;
+  line-height: 1.5;
+}
+.pager,
+.filters {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filters label {
+  min-width: 160px;
+  margin: 0;
+}
+.filters .button {
+  margin-bottom: 0;
+}
+.notice {
+  background: #e1f2e8;
+  border-left: 4px solid #29815b;
+  padding: 12px;
+}
+.error {
+  background: #fdebe7;
+  color: #8a3023;
+  padding: 12px;
+}
+.provenance {
+  line-height: 1.7;
+  font-size: 0.85rem;
+  color: #587364;
+}
+.stats {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+.stats div {
+  background: #f1f7f2;
+  padding: 16px;
+  border-radius: 8px;
+  flex: 1;
+}
+.stats span,
+.stats strong {
+  display: block;
+}
+.stats span {
+  font-size: 0.8rem;
+  color: #587364;
+}
+.stats strong {
+  font-size: 1.3rem;
+  margin-top: 6px;
+}
+small {
+  font-size: 0.75rem;
+}
+.tablewrap {
+  overflow: auto;
+  margin-top: 20px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 0.9rem;
+}
+th,
+td {
+  padding: 11px;
+  border-bottom: 1px solid #e4ede6;
+  white-space: nowrap;
+}
+th {
+  color: #5c7569;
+}
+.link {
+  background: none;
+  color: #176b50;
+  padding: 0;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.lineage {
+  margin-top: 20px;
+  padding: 18px;
+  background: #edf5ee;
+  border-radius: 8px;
+}
+.close {
+  float: right;
+}
+footer {
+  border-top: 1px solid #d9e4dc;
+  margin-top: 36px;
+  padding: 20px 0 28px;
+}
+.login {
+  max-width: 520px;
+  margin: 9vh auto;
+  padding: 0 24px;
+}
+.login h1 {
+  font-size: 2.4rem;
+  color: #174b3a;
+}
+.login .card {
+  margin-top: 28px;
+}
+.login button {
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .top,
+  .heading,
+  .modebar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .account .secondary {
+    margin: 8px 0;
+  }
+  .stats {
+    flex-direction: column;
+  }
+  .shell {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+.chart {
+  margin: 26px 0;
+}
+.bars {
+  height: 140px;
+  display: flex;
+  align-items: end;
+  gap: 4px;
+  border-bottom: 1px solid #b7c9bd;
+  overflow: auto;
+}
+.barcol {
+  height: 100%;
+  min-width: 15px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  gap: 4px;
+}
+.bar {
+  width: 100%;
+  max-width: 32px;
+  background: #29815b;
+  border-radius: 3px 3px 0 0;
+}
+.bar.estimate {
+  background: repeating-linear-gradient(
+    45deg,
+    #29815b,
+    #29815b 3px,
+    #a4cfb4 3px,
+    #a4cfb4 6px
+  );
+}
+.barcol span {
+  font-size: 0.65rem;
+  color: #617b6d;
+}
+
+.runlist {
+  margin-top: 20px;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.card,
+dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.barcol {
+  min-width: 28px;
+}
+.barcol span {
+  font-size: 0.73rem;
+  color: #405c4e;
+}
+.factor-preview {
+  background: #edf5ee;
+  padding: 14px;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+a {
+  color: #146149;
+}
+nav {
+  flex-wrap: wrap;
+}
+hr {
+  border: 0;
+  border-top: 1px solid #dce6dd;
+  margin: 22px 0;
+}
+@media (max-width: 500px) {
+  .card {
+    padding: 16px;
+  }
+  dl {
+    grid-template-columns: 100px 1fr;
+  }
+  .filters label {
+    width: 100%;
+  }
+}

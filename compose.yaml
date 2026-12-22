@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16.11
+    environment:
+      POSTGRES_USER: iklim
+      POSTGRES_PASSWORD: iklim
+      POSTGRES_DB: iklimtrace
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iklim -d iklimtrace"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  backend:
+    build: .
+    environment:
+      DATABASE_URL: postgres://iklim:iklim@db:5432/iklimtrace
+      PROJECT_ROOT: /app
+    depends_on:
+      db: {condition: service_healthy}
+    command: sh -c "node backend/dist/migrate.js && node backend/dist/main.js"
+    ports: ["127.0.0.1:3000:3000"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  frontend:
+    build: .
+    command: npm run dev -w frontend -- --host 0.0.0.0
+    depends_on:
+      backend: {condition: service_healthy}
+    ports: ["127.0.0.1:5174:5173"]
+  airflow:
+    image: apache/airflow:2.10.5-python3.11@sha256:b16e19f925ae0dcabaa2271b37212891ed68bf74e26c2db61f46dddd7d502937
+    profiles: ["airflow"]
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      IKLIM_API_URL: http://backend:3000
+      IKLIM_DEMO_USER: officer
+      IKLIM_DEMO_PASSWORD: demo-officer
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - airflow_data:/opt/airflow
+    ports: ["127.0.0.1:8088:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+volumes:
+  airflow_data:
+  postgres_data:
