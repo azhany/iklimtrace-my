@@ -1,6 +1,6 @@
 # IklimTrace MY
 
-An independent climate-data portfolio demonstrator. It is not a government platform or a certified climate report. Sprint 04 adds optional Airflow orchestration, CI checks and an end-to-end rehearsal alongside the reviewed national-inventory workflow and separate electricity calculator. Electricity estimates must never be added to inventory totals.
+An independent climate-data portfolio demonstrator. It is not a certified climate report. Sprint 04 adds optional Airflow orchestration, CI checks and an end-to-end rehearsal alongside the reviewed national-inventory workflow and separate electricity calculator. Electricity estimates must never be added to inventory totals.
 
 ## Start and use the application
 
